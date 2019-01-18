@@ -19,8 +19,26 @@ CREATE TABLE orders_products (
 
 Напишите следующие SQL-запросы:
 1)	вывести список заказов вместе с количеством товаров в данных заказах
+SELECT o.order_number, COUNT(op.product_id) AS products_count
+FROM orders AS o
+LEFT JOIN orders_products as op
+ON o.id = op.order_id
+GROUP BY o.id
+
 2)	вывести все заказы, в которых больше 10 товаров
+SELECT o.order_number
+FROM orders AS o
+LEFT JOIN orders_products as op
+ON o.id = op.order_id
+GROUP BY o.id
+HAVING COUNT(op.product_id) > 10
+
+
 3)	вывести два любых заказа, у которых максимальное количество общих товаров
+SELECT op1.order_id, op2.order_id
+FROM orders_products AS op1 JOIN orders_products op2 ON op1.product_id=op2.product_id AND op1.order_id<op2.order_id
+GROUP BY op1.order_id, op2.order_id
+ORDER BY COUNT(*) DESC LIMIT 2
 
 
 
